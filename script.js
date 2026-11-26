@@ -11,8 +11,6 @@ function createPromise() {
   });
 }
 
-const startTime = performance.now();
-
 const promises = [
   createPromise(),
   createPromise(),
@@ -20,7 +18,9 @@ const promises = [
 ];
 
 Promise.all(promises).then((results) => {
-  const totalTime = (performance.now() - startTime) / 1000;
+
+  // Maximum time among all promises
+  const totalTime = Math.max(...results);
 
   output.innerHTML = "";
 
